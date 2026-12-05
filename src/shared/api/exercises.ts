@@ -6,7 +6,12 @@ export const ExercisesCollection: CollectionConfig = {
     plural: "Упражнения",
     singular: "комплекс упражнений",
   },
-  access: { read: () => true, create: () => true },
+  access: {
+    read: () => true,
+    create: ({ req: { user } }) => {
+      return !!user;
+    },
+  },
   fields: [
     {
       name: "title",
