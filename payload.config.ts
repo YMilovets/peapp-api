@@ -22,11 +22,12 @@ export default buildConfig({
   cors: [process.env.FRONTEND_URL ?? ""],
   plugins: [
     vercelBlobStorage({
-      enabled: true,
+      // enabled: true,
       collections: {
-        media: {
+        /* media: {
           prefix: "assets",
-        },
+        }, */
+        media: true,
       },
       token: process.env.BLOB_READ_WRITE_TOKEN,
     }),

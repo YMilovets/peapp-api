@@ -11,14 +11,14 @@ export const MediaCollection: CollectionConfig = {
     create: () => true,
   },
   upload: {
-    imageSizes: [
+    /* imageSizes: [
       {
         name: "icon",
         width: 600,
         position: "centre",
       },
     ],
-    adminThumbnail: "icon",
+    adminThumbnail: "icon", */
     mimeTypes: ["image/*"],
   },
   fields: [
