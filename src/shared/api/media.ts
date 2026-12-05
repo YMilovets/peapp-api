@@ -8,17 +8,19 @@ export const MediaCollection: CollectionConfig = {
   },
   access: {
     read: () => true,
-    create: () => true,
+    create: ({ req: { user } }) => !!user,
+    update: ({ req: { user } }) => !!user,
+    delete: ({ req: { user } }) => !!user,
   },
   upload: {
-    /* imageSizes: [
+    imageSizes: [
       {
         name: "icon",
         width: 600,
         position: "centre",
       },
     ],
-    adminThumbnail: "icon", */
+    adminThumbnail: "icon",
     mimeTypes: ["image/*"],
   },
   fields: [
@@ -26,7 +28,7 @@ export const MediaCollection: CollectionConfig = {
       name: "alt",
       type: "text",
       label: "Сопровождающий текст изображения",
-      required: true,
+      defaultValue: "Изображение"
     },
   ],
 };

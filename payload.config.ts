@@ -5,6 +5,7 @@ import { en } from "payload/i18n/en";
 import { ru } from "payload/i18n/ru";
 import { ExercisesCollection, MediaCollection } from "./src/shared";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
+import sharp from "sharp";
 
 export default buildConfig({
   editor: lexicalEditor(),
@@ -22,14 +23,13 @@ export default buildConfig({
   cors: [process.env.FRONTEND_URL ?? ""],
   plugins: [
     vercelBlobStorage({
-      // enabled: true,
+      enabled: true,
+      addRandomSuffix: true,
       collections: {
-        /* media: {
-          prefix: "assets",
-        }, */
         media: true,
       },
       token: process.env.BLOB_READ_WRITE_TOKEN,
     }),
   ],
+  sharp,
 });
