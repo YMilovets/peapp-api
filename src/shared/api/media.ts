@@ -11,8 +11,13 @@ export const MediaCollection: CollectionConfig = {
     create: () => true,
   },
   upload: {
-    staticDir: "assets",
-    imageSizes: [{ name: "icon" }],
+    imageSizes: [
+      {
+        name: "icon",
+        width: 600,
+        position: "centre",
+      },
+    ],
     adminThumbnail: "icon",
     mimeTypes: ["image/*"],
   },
