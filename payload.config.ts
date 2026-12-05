@@ -4,6 +4,7 @@ import { buildConfig } from "payload";
 import { en } from "payload/i18n/en";
 import { ru } from "payload/i18n/ru";
 import { ExercisesCollection, MediaCollection } from "./src/shared";
+import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 
 export default buildConfig({
   editor: lexicalEditor(),
@@ -18,5 +19,16 @@ export default buildConfig({
     },
   }),
   i18n: { supportedLanguages: { ru, en } },
-  cors: [process.env.FRONTEND_URL ?? ""]
+  cors: [process.env.FRONTEND_URL ?? ""],
+  plugins: [
+    vercelBlobStorage({
+      enabled: true,
+      collections: {
+        media: {
+          prefix: "assets",
+        },
+      },
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+    }),
+  ],
 });
