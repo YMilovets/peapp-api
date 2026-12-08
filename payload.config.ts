@@ -20,8 +20,8 @@ export default buildConfig({
     },
   }),
   i18n: { supportedLanguages: { ru, en } },
-  cors: [process.env.FRONTEND_URL ?? ""],
-  csrf: [process.env.FRONTEND_URL ?? ""],
+  cors: [process.env.NEXT_PUBLIC_URL ?? "", process.env.FRONTEND_URL ?? ""],
+  csrf: [process.env.NEXT_PUBLIC_URL ?? "", process.env.FRONTEND_URL ?? ""],
   plugins: [
     vercelBlobStorage({
       enabled: true,
@@ -30,6 +30,7 @@ export default buildConfig({
         media: true,
       },
       token: process.env.BLOB_READ_WRITE_TOKEN,
+      access: "public",
     }),
   ],
   sharp,
