@@ -5,17 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
-    "@payloadcms/db-postgres": "3.94.2",
-    "@payloadcms/next": "3.94.2",
-    "@payloadcms/richtext-lexical": "3.94.2",
-    "@payloadcms/storage-vercel-blob": "3.94.2",
-    "next": "16.5.0",
-    "payload": "3.94.2",
+    "@payloadcms/db-postgres": "3.73.0",
+    "@payloadcms/next": "3.73.0",
+    "@payloadcms/richtext-lexical": "3.73.0",
+    "@payloadcms/storage-vercel-blob": "3.73.0",
+    "cross-env": "10.1.0",
+    "next": "16.2.0",
+    "payload": "3.73.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sharp": "0.35.6"
@@ -26,7 +27,7 @@
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^10",
-    "eslint-config-next": "16.5.0",
+    "eslint-config-next": "16.1.0",
     "typescript": "^5"
   }
 }

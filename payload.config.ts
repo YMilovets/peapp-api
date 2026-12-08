@@ -21,6 +21,7 @@ export default buildConfig({
   }),
   i18n: { supportedLanguages: { ru, en } },
   cors: [process.env.FRONTEND_URL ?? ""],
+  csrf: [process.env.FRONTEND_URL ?? ""],
   plugins: [
     vercelBlobStorage({
       enabled: true,
